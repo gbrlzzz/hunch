@@ -1,0 +1,43 @@
+# Hunch defaults. Shipped with the plugin and never written by it.
+# User overrides: ${CLAUDE_PLUGIN_DATA}/config.toml (same keys). Only the user edits that file.
+
+[freshness]
+enabled = true
+threshold = 3            # higher = fires less (precision), lower = fires more (coverage)
+
+[access]
+enabled = true
+max_per_domain_per_session = 2
+
+[judgment]
+enabled = true
+max_per_session = 2
+
+[log]
+enabled = true
+prompt_excerpt_chars = 0  # opt-in: set e.g. 160 to keep short prompt excerpts locally for false-negative review
+
+[budget]                  # default budget per investigation (override per investigation with flags)
+max_external_calls = 8
+max_usd = 1.0             # estimated; only paid providers report cost
+max_minutes = 30
+
+[team]
+prefer = []               # explicit preferences are rules, e.g. ["agy"]
+never = []                # providers never to use, e.g. ["codex"]
+
+[privacy]                 # terms that must never leave the machine (company, clients, projects)
+block_terms = []
+redact_terms = []
+internal_domains = []
+
+[bridges.knowledge_base]  # optional external bridge for `hunch proposals --export` (list argv, no shell)
+enabled = false
+command = []
+
+[experiment]
+alternate = false         # when true, assign sessions by hash to "full" vs "minimal" arm for local comparison
+
+[memory]
+recall_max = 5
+ttl_days = { price = 30, version = 30, policy = 90, objection = 120, practice = 180, fact = 180, base_rate = 365, experiment = 90, default = 120 }

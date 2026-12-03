@@ -1,0 +1,73 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/pyrun.sh\" hook \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "WebFetch|WebSearch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/pyrun.sh\" hook \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/pyrun.sh\" hook \"${CLAUDE_PLUGIN_ROOT}/scripts/wake.py\"",
+            "asyncRewake": true,
+            "timeout": 3600
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "WebFetch|WebSearch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/pyrun.sh\" hook \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "WebSearch|WebFetch|Bash|Edit|Write|MultiEdit|NotebookEdit|mcp__.*parallel-search__web_search|mcp__.*parallel-search__web_fetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/pyrun.sh\" hook \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/pyrun.sh\" hook \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

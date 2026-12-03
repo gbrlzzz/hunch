@@ -1,0 +1,12 @@
+{
+  "name": "hunch",
+  "version": "0.3.0",
+  "description": "Hunch: research instincts for AI coding agents. Freshness and access reflexes, a privacy guard for outbound queries, the hunch CLI (routes, checks, multi-model team, shared evidence workspace).",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "web-search",
+    "hooks",
+    "verification"
+  ]
+}

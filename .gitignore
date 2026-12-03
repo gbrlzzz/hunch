@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# private evaluation data never lives in this repo
+*.private.jsonl
+.backup-path.local
+__pycache__/

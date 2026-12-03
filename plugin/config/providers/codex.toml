@@ -1,0 +1,13 @@
+name = "codex"
+driver = "codex"
+description = "OpenAI Codex CLI in read-only sandbox (a GPT voice). Each call has a large fixed context cost."
+operations = ["answer", "expand", "challenge", "critique", "resolve", "design"]
+access = ["text", "web_search"]
+cost = "subscription"
+privacy = "external"
+timeout = 600
+typical_seconds = 90
+effort = "low"
+prior = 0.5
+quota_signals = ["usage limit", "try again at", "rate limit"]
+data_notice = "Your prompt is sent to OpenAI through the Codex CLI under your account (read-only sandbox). Cost: your subscription or API key. Terms: https://openai.com/policies"

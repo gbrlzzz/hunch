@@ -1,0 +1,11 @@
+#!/bin/sh
+# hunch command: put on PATH by Claude Code while the plugin is enabled.
+self="$0"
+while [ -h "$self" ]; do
+  d=$(cd "$(dirname "$self")" && pwd)
+  link=$(readlink "$self")
+  case "$link" in /*) self="$link" ;; *) self="$d/$link" ;; esac
+done
+here=$(cd "$(dirname "$self")" && pwd)
+root=$(dirname "$here")
+exec sh "$root/scripts/pyrun.sh" cli "$root/scripts/hunch_cli.py" "$@"

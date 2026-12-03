@@ -1,0 +1,15 @@
+{
+  "name": "hunch-research",
+  "owner": {
+    "name": "gbrlzzz"
+  },
+  "description": "Hunch: research instincts for AI coding agents (local development marketplace).",
+  "plugins": [
+    {
+      "name": "hunch",
+      "source": "./plugin",
+      "description": "Research instincts for Claude Code: notices when an answer needs research, recovers blocked sources, and lets other AI models collaborate on a shared evidence workspace.",
+      "version": "0.3.0"
+    }
+  ]
+}

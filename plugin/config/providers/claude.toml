@@ -1,0 +1,14 @@
+name = "claude"
+driver = "claude"
+description = "A separate Claude Code run in a clean context (no user settings, no MCP), with WebSearch and WebFetch."
+operations = ["answer", "expand", "harvest", "challenge", "critique", "resolve", "design", "read"]
+access = ["web_search", "web_fetch"]
+cost = "paid"
+privacy = "anthropic"
+timeout = 420
+typical_seconds = 60
+model = "sonnet"
+max_turns = 10
+prior = 0.5
+quota_signals = ["usage limit", "rate limit", "overloaded"]
+data_notice = "Hunch starts a separate `claude -p` run with your prompt, billed to your Claude plan or API key. It may use WebSearch and WebFetch. Terms: https://www.anthropic.com/legal"

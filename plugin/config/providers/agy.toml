@@ -1,0 +1,12 @@
+name = "agy"
+driver = "agy"
+description = "Antigravity CLI (Gemini) with Google Search grounding; also understands public video."
+operations = ["answer", "expand", "harvest", "challenge", "critique", "resolve", "design", "read"]
+access = ["web_search", "video"]
+cost = "subscription"
+privacy = "external"
+timeout = 420
+typical_seconds = 150
+prior = 0.7            # initial hypothesis (user preference for Gemini queries); adjusted by measured results
+quota_signals = ["quota", "resource_exhausted", "resets in", "429"]
+data_notice = "Your prompt is sent to the Google Antigravity CLI (`agy`) under your Google account; it may search the web. Cost: your subscription. Terms: https://antigravity.google"

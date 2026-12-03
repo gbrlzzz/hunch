@@ -1,0 +1,13 @@
+name = "gemini-api"
+driver = "gemini_api"
+description = "Gemini API, text only (no search with a free key). Good for reading and classifying large text cheaply."
+operations = ["expand", "challenge", "critique", "resolve", "design", "read"]
+access = ["text"]
+cost = "free"
+privacy = "external"
+timeout = 240
+typical_seconds = 10
+prior = 0.5
+models = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+quota_signals = ["429", "quota", "resource_exhausted"]
+data_notice = "Your prompt is sent to the Google Gemini API with your own key. On the free tier, Google may use prompts to improve its products (see https://ai.google.dev/gemini-api/terms). Cost: free tier or your billing."

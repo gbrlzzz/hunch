@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+        env:
+          HUNCH_PYRUN_NO_FALLBACK: "1"
+      - name: Shell syntax
+        run: sh -n plugin/scripts/pyrun.sh && sh -n plugin/bin/hunch
+      - name: Validate JSON manifests
+        run: |
+          python - <<'PY'
+          import json
+          for p in ("plugin/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugin/hooks/hooks.json"):
+              json.load(open(p))
+              print("ok", p)
+          PY
+      - name: Detector eval script loads
+        run: python eval/eval_detector.py --help

@@ -1,0 +1,20 @@
+{"prompt": "What is the latest Python version?", "expect_fire": true}
+{"prompt": "Qual a versão mais recente do SQLite?", "expect_fire": true}
+{"prompt": "What are the current pricing plans for managed databases this year?", "expect_fire": true}
+{"prompt": "Quanto custa atualmente uma assinatura de armazenamento online?", "expect_fire": true}
+{"prompt": "How do teams handle flaky integration tests?", "expect_fire": true}
+{"prompt": "Como os devs organizam os testes de integração?", "expect_fire": true}
+{"prompt": "Is this a known bug in the latest library release?", "expect_fire": true}
+{"prompt": "Qual a melhor biblioteca para gerar PDFs atualmente?", "expect_fire": true}
+{"prompt": "Rename the variable in parser.py and run the tests.", "expect_fire": false, "answer": "You should rename the variable and update the unit test.", "expect_judgment": false}
+{"prompt": "Refatora essa função em utils.py para remover duplicação.", "expect_fire": false, "answer": "Recomendo separar essa função em dois métodos menores.", "expect_judgment": false}
+{"prompt": "Explain this function in cache.py.", "expect_fire": false, "answer": "I recommend extracting this loop into a helper method.", "expect_judgment": false}
+{"prompt": "Add unit tests to test_parser.py without changing behavior.", "expect_fire": false}
+{"prompt": "Implement the local changes in worker.py. Preserve the existing names and return types. This task is about a research tool. Keep the evidence fixtures in tests.py. The plugin entry point is already present in hook.py. Add comments only where the logic needs explanation. Avoid unrelated cleanup and preserve existing formatting. Run the tests after editing. Document the changes in README.md. Do not install dependencies or modify the release configuration.", "expect_fire": false}
+{"prompt": "Qual a versão mais recente do Python? Sem pesquisar, só responde.", "expect_fire": false}
+{"prompt": "Summarize the supplied options.", "expect_fire": false, "answer": "I recommend migrating the main database to a managed service in production; it costs $400/month.", "user_question": "", "expect_judgment": true}
+{"prompt": "Resuma as opções fornecidas.", "expect_fire": false, "answer": "Recomendo migrar para o plano empresarial de R$ 800 em produção.", "user_question": "", "expect_judgment": true}
+{"prompt": "Which email provider should I use?", "expect_fire": false, "answer": "Vendor A: the free plan covers 300 messages per day.", "user_question": "Which email provider should I use?", "expect_judgment": true}
+{"prompt": "Vale a pena fazer um produto para esse mercado?", "expect_fire": true, "answer": "Vale, mas só em nichos: a cauda longa fatura pouco e a comissão pesa.", "user_question": "Vale a pena fazer um produto para esse mercado?", "expect_judgment": true}
+{"prompt": "Summarize this paragraph.", "expect_fire": false, "answer": "The production migration cost $12,000 and required a legal contract.", "user_question": "", "expect_judgment": false}
+{"prompt": "Should I rename this function?", "expect_fire": false, "answer": "Rename it to fetch_user.", "user_question": "Should I rename this function?", "expect_judgment": false}

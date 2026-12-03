@@ -1,0 +1,21 @@
+Hunch (hunch-research)
+Copyright (c) 2026 gbrlzzz and Hunch contributors. Licensed under the MIT License.
+
+Hunch contains no third-party code and uses only the Python standard library. Ideas that informed the
+design are credited here (any code reused later will carry its original copyright and MIT notice):
+- hyperresearch (https://github.com/jordan-gibbs/hyperresearch), MIT: escalation of blocked fetches,
+  treating fetched content as untrusted, one procedure per step.
+- Feynman (https://github.com/Companion-Inc/feynman), MIT: integrity rules, source routing, effort scaling,
+  fallback to Parallel search.
+- "Scaling Discovery Requires Forgetting" (arXiv:2610.20563): restarting from the best state.
+
+Third-party services. None is enabled by default; providers and the Parallel service need your consent
+(`hunch providers enable <name>`). Public sources are queried only when you run the matching command.
+Their terms apply to your use:
+- Parallel Search MCP, opt-in: https://parallel.ai/customer-terms
+- Google Antigravity CLI (`agy`), opt-in: https://antigravity.google
+- Google Gemini API, opt-in: https://ai.google.dev/gemini-api/terms
+- Claude (separate `claude -p` run), opt-in: https://www.anthropic.com/legal
+- OpenAI Codex CLI, opt-in: https://openai.com/policies
+- Hacker News search via Algolia (hn.algolia.com), Internet Archive (https://archive.org/about/terms.php)
+  and Discourse forums: public endpoints, each under its own terms.

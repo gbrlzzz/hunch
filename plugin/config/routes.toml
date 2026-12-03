@@ -1,0 +1,46 @@
+# Alternative access routes suggested by the access reflex.
+# Only routes whose terms were checked appear here with status = "verified".
+# Routes with unclear or restricted terms are listed so the reflex can WARN about them, never recommend them.
+# This file ships with the plugin and is never written by the plugin or by fetched content.
+
+[[route]]
+name = "site-search"
+applies_to = ["*"]
+hint = "Search the same official domain with a site: query for the exact page (policies and docs often move; a 404 usually means a new URL, not a missing policy)."
+terms = { status = "verified", checked = "2026-12-02", note = "Ordinary web search." }
+
+[[route]]
+name = "wayback"
+applies_to = ["*"]
+hint = "Check an archived copy on the Wayback Machine (https://web.archive.org/web/<url>) and state the capture date."
+terms = { status = "verified", checked = "2026-12-02", note = "Internet Archive public access; some sites (e.g. reddit.com) restrict archiving." }
+
+[[route]]
+name = "official-api"
+applies_to = ["*"]
+hint = "Look for the platform's own public API, data export or RSS/JSON endpoint in its developer docs."
+terms = { status = "verified", checked = "2026-12-02", note = "Official channels; follow their published terms and rate limits." }
+
+[[route]]
+name = "parallel-search"
+applies_to = ["*", "reddit.com", "x.com", "twitter.com", "linkedin.com"]
+hint = "If the parallel-search MCP tool is available, its web_search returns page excerpts with canonical URLs, including community threads that other search tools refuse. Do not put personal or confidential data in queries."
+terms = { status = "verified", checked = "2026-12-02", url = "https://docs.parallel.ai/integrations/mcp/search-mcp", note = "Free anonymous tier intended for exploration and light use; access only through the API; do not send personal data." }
+
+[[route]]
+name = "hn-algolia"
+applies_to = ["news.ycombinator.com", "ycombinator.com"]
+hint = "Hacker News has a free public search API: https://hn.algolia.com/api/v1/search?query=<terms> (comments: &tags=comment)."
+terms = { status = "verified", checked = "2026-12-02", url = "https://hn.algolia.com/api", note = "Public API." }
+
+[[route]]
+name = "discourse-json"
+applies_to = ["discourse"]
+hint = "Public Discourse forums expose JSON views: append .json to a topic or /latest URL."
+terms = { status = "verified", checked = "2026-12-02", note = "Built-in public API; each forum's own terms apply." }
+
+[[route]]
+name = "reddit-archives"
+applies_to = ["reddit.com"]
+hint = "Third-party Reddit archives (Arctic Shift, PullPush) exist, but their use falls under unclear terms: Reddit's user agreement restricts collecting its data without permission. Do not use them automatically; mention them to the user and let the user decide."
+terms = { status = "unclear", checked = "2026-12-02", note = "Reddit User Agreement restricts harvesting; reported non-commercial research carve-out; Reddit objects to archiving deleted content." }
